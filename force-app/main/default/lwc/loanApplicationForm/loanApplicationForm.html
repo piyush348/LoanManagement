@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="Loan Application Form" icon-name="standard:record">
+        <div class="slds-p-around_medium">
+
+            <lightning-record-edit-form
+                object-api-name="Loan_Application__c"
+                onsuccess={handleSuccess}
+                onerror={handleError}>
+
+                <lightning-messages></lightning-messages>
+
+                <lightning-input-field field-name="Customer__c"></lightning-input-field>
+                <lightning-input-field field-name="Loan_Amount__c"></lightning-input-field>
+                <lightning-input-field field-name="Loan_Type__c"></lightning-input-field>
+                <lightning-input-field field-name="Lone_Tenure__c"></lightning-input-field>
+                <lightning-input-field field-name="Interest_Rate__c"></lightning-input-field>
+                <lightning-input-field field-name="Loan_Status__c"></lightning-input-field>
+
+                <lightning-button
+                    type="submit"
+                    label="Submit Loan Application"
+                    variant="brand">
+                </lightning-button>
+
+            </lightning-record-edit-form>
+
+            <template if:true={recordId}>
+                <div class="slds-m-top_medium">
+
+                    <lightning-card title="Loan Application Result">
+
+                        <lightning-record-view-form
+                            record-id={recordId}
+                            object-api-name="Loan_Application__c">
+
+                            <lightning-output-field field-name="Name"></lightning-output-field>
+                            <lightning-output-field field-name="MONTHLY_EMI__c"></lightning-output-field>
+                            <lightning-output-field field-name="Eligibility_Status__c"></lightning-output-field>
+
+                        </lightning-record-view-form>
+
+                    </lightning-card>
+
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

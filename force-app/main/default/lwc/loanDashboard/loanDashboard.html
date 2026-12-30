@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Loan Dashboard" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+
+            <lightning-input type="search" lable="Search Loan Application" placeholder="Search by Loan Number or Customer Name" onchange={handleSearch}></lightning-input>
+
+            <div class="slds-m-top_mrdium"></div>
+
+            <template if:true={loans}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredLoans}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Error loading Loan Applications.
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
